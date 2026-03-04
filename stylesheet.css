@@ -1,0 +1,620 @@
+body {
+    font-family: monospace; /* Classic robotic font */
+    margin: 0;
+    padding: 0;
+    background-color: #050505; /* Deep space background */
+    color: #00ffc8; /* Primary cybernetic color */
+    overflow-x: hidden;
+    perspective: 1200px; /* For subtle 3D effects */
+    transition: background-color 0.3s ease; /* Smooth background transition */
+}
+
+header {
+    background-color: rgba(15, 15, 15, 0.97); /* Dark, solid header */
+    padding: 25px 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100; /* High z-index */
+    border-bottom: 2px solid #00ffc8; /* Sharp, defined border */
+    box-shadow: 0 2px 10px rgba(0, 255, 200, 0.1); /* Subtle glow */
+    transition: border-color 0.3s ease; /* Smooth border transition */
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav li {
+    margin: 0 25px;
+}
+
+nav a {
+    color: #00ffc8;
+    text-decoration: none;
+    padding: 12px 18px;
+    border: 1px solid #00ffc8;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease-in-out, border-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    transform-origin: center;
+}
+
+nav a:hover {
+    background-color: #00ffc8;
+    color: #050505;
+    transform: scale(1.08);
+    border-color: #ff007f;
+}
+
+nav a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ff007f, transparent); /* Accent color streak */
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-out;
+}
+
+nav a:hover::before {
+    transform: translateX(0);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ff007f, transparent);
+    transform: translateX(100%);
+    transition: transform 0.3s ease-out;
+}
+
+nav a:hover::after {
+    transform: translateX(0);
+}
+
+main {
+    padding: 60px;
+    transform-style: preserve-3d; /* Enable 3D transformations for children */
+    transition: padding 0.3s ease; /* Smooth padding transition */
+}
+
+section {
+    margin-bottom: 80px;
+    background-color: rgba(25, 25, 25, 0.9);
+    padding: 50px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 255, 200, 0.15);
+    border: 2px solid #00ffc8;
+    transition: border-color 0.3s ease-in-out, transform 0.2s ease-in-out, box-shadow 0.3s ease;
+    transform: translateZ(0); /* Prevent stacking issues */
+}
+
+section:hover {
+    border-color: #ff007f;
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 6px 18px rgba(0, 255, 200, 0.2);
+}
+
+h1, h2, h3, h4 {
+    color: #00ffc8;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    letter-spacing: 0.05em; /* Subtle spacing */
+}
+
+h1::before, h1::after,
+h2::before, h2::after,
+h3::before, h3::after,
+h4::before, h4::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: #ff007f;
+    background: #050505;
+    overflow: hidden;
+    clip: rect(0, 900px, 0, 0);
+    animation: glitch 1.2s infinite alternate-reverse; /* Faster glitch */
+    opacity: 0.5; /* More prominent */
+}
+
+h1::after, h2::after, h3::after, h4::after {
+    left: -3px;
+    color: #00ffc8;
+    clip: rect(35px, 900px, 35px, 0);
+    animation-delay: 0.05s;
+}
+
+    @keyframes glitch {
+        0% {
+            transform: translate(0);
+            clip: rect(auto, auto, auto, auto); /* Reset clip */
+        }
+        10% {
+            transform: translate(2px, -3px);
+            clip: rect(2px, 900px, 30px, 0);
+        }
+        20% {
+            transform: translate(-5px, 5px);
+            clip: rect(15px, 900px, 45px, 0);
+        }
+        30% {
+            transform: translate(3px, -1px);
+            clip: rect(30px, 900px, 58px, 0);
+        }
+        40% {
+            transform: translate(-2px, 4px);
+            clip: rect(48px, 900px, 70px, 0);
+        }
+        50% {
+            transform: translate(0);
+            clip: rect(auto, auto, auto, auto); /* Reset clip */
+        }
+        60% {
+            transform: translate(-4px, 2px);
+            clip: rect(10px, 900px, 38px, 0);
+        }
+        70% {
+            transform: translate(6px, -4px);
+            clip: rect(25px, 900px, 52px, 0);
+        }
+        80% {
+            transform: translate(-3px, 3px);
+            clip: rect(40px, 900px, 65px, 0);
+        }
+        90% {
+            transform: translate(1px, -2px);
+            clip: rect(55px, 900px, 75px, 0);
+        }
+        100% {
+            transform: translate(0);
+            clip: rect(auto, auto, auto, auto); /* Reset clip */
+        }
+    }
+
+    h1::before, h2::before, h3::before, h4::before {
+        animation-duration: 0.9s; /* Slightly faster glitch */
+        opacity: 0.6; /* More prominent */
+    }
+
+    h1::after, h2::after, h3::after, h4::after {
+        animation-delay: 0.03s; /* Slightly different delay */
+    }
+
+    /* Subtle Text Glow on Hover */
+    p:hover, li:hover {
+        color: #00ffff; /* Slightly brighter cyan */
+        text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+    }
+
+    /* Enhanced Link Hover Effect */
+    nav a {
+        box-shadow: inset 0 -2px 0 #00ffc8; /* Initial subtle underline */
+        transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease-in-out, border-color 0.3s ease, box-shadow 0.3s ease-in-out;
+    }
+
+    nav a:hover {
+        box-shadow: inset 0 -30px 0 #00ffc8; /* Solid background on hover */
+    }
+
+    /* More Pronounced Card Hover Effect */
+    .element-card:hover, .artwork-item:hover, .gallery-grid img:hover, .color-example:hover {
+        transform: translateY(-5px) scale(1.02); /* Slightly more movement */
+        box-shadow: 0 8px 20px rgba(0, 255, 200, 0.25); /* More noticeable shadow */
+    }
+
+    /* Smoother Image Transitions */
+    .artwork-item img, .gallery-grid img, .color-example img {
+        transition: box-shadow 0.3s ease-in-out, opacity 0.3s ease-in-out; /* Add opacity */
+        opacity: 0.95; /* Slightly reduce initial opacity */
+    }
+
+    .artwork-item img:hover, .gallery-grid img:hover, .color-example img:hover {
+        opacity: 1; /* Full opacity on hover */
+        box-shadow: 0 10px 25px rgba(0, 255, 200, 0.35); /* Enhanced shadow */
+    }
+
+    /* Refined Particle Animation */
+    @keyframes twinkle {
+        0%, 100% {
+            transform: translate(0, 0) scale(1) rotate(0deg); /* Add rotation reset */
+            opacity: 0.7; /* Slightly less initial opacity */
+        }
+        50% {
+            transform: translate(8px, -8px) scale(1.1) rotate(180deg); /* Add rotation */
+            opacity: 1;
+        }
+    }
+
+    .particle {
+        animation-duration: 7s; /* Slightly slower */
+        opacity: 0.7;
+    }
+
+    .particle:nth-child(even) {
+        animation-direction: reverse; /* Alternate direction */
+    }
+
+    /* Modal Enhancements */
+    .modal-content {
+        animation-duration: 0.4s; /* Slightly faster zoom */
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6); /* More pronounced modal shadow */
+    }
+
+    .close-button:hover,
+    .close-button:focus {
+        color: #ff4d4d; /* More vibrant red for close button */
+        text-shadow: 0 0 3px #ff4d4d;
+    }
+
+    /* --- Enhanced Styles for Color Page (color_page.css) --- */
+
+    #color-principles {
+        background-color: rgba(30, 30, 30, 0.9); /* Slightly darker background */
+        border-color: #333;
+        padding: 40px; /* More padding */
+        border-left: 5px solid #00ffc8; /* Accent border */
+    }
+
+    .color-concept {
+        padding: 25px;
+        border-color: #444;
+        box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .color-concept h3 {
+        color: #00ffff; /* Brighter heading */
+        border-bottom: 2px solid #00ffc8; /* Underline */
+        padding-bottom: 8px;
+        margin-bottom: 20px;
+    }
+
+    .color-concept img {
+        box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.5);
+    }
+
+    .color-concept ul {
+        color: #eee; /* Slightly lighter text */
+    }
+
+    .harmony-box {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+    .harmony-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 2px 2px 6px rgba(0, 255, 200, 0.3);
+    }
+
+    #color-examples {
+        background-color: rgba(30, 30, 30, 0.9);
+        border-color: #333;
+        padding: 40px;
+        border-right: 5px solid #ff007f; /* Different accent color */
+    }
+
+    .color-example h3 {
+        color: #ff66b3; /* Different heading color */
+    }
+
+    .color-example p {
+        color: #eee;
+    }
+
+p {
+    line-height: 2;
+    color: #ddd;
+    letter-spacing: 0.02em;
+    transition: color 0.3s ease; /* Smooth text color transition */
+}
+
+a {
+    text-decoration: none;
+    color: inherit; /* Inherit color from parent */
+    transition: color 0.3s ease; /* Smooth link color transition */
+}
+
+a:hover {
+    color: #ff007f;
+}
+
+.elements-grid, .artwork-grid, .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    transform: translateZ(20px); /* Subtle depth */
+    transition: gap 0.3s ease; /* Smooth grid gap transition */
+}
+
+.element-card, .artwork-item, .gallery-grid img {
+    background-color: rgba(35, 35, 35, 0.9);
+    padding: 30px;
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgba(0, 255, 200, 0.1);
+    text-align: center;
+    border: 1px solid #00ffc8;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.element-card:hover, .artwork-item:hover, .gallery-grid img:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 255, 200, 0.2);
+    border-color: #ff007f;
+    background-color: rgba(45, 45, 45, 0.95);
+}
+
+.artwork-item img, .gallery-grid img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.artwork-item img:hover, .gallery-grid img:hover {
+    box-shadow: 0 8px 20px rgba(0, 255, 200, 0.3);
+}
+
+footer {
+    text-align: center;
+    padding: 30px 0;
+    background-color: #101010;
+    color: #aaa;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    border-top: 2px solid #00ffc8;
+    box-shadow: 0 -2px 10px rgba(0, 255, 200, 0.1);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Enhanced Subtle Particle Animation */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 15s linear infinite; /* More descriptive name */
+    mix-blend-mode: color-dodge; /* Blending effect */
+}
+
+.particle-sm {
+    width: 20px;
+    height: 20px;
+}
+
+.particle-md {
+    width: 100px;
+    height: 100px;
+}
+
+.particle-lg {
+    width: 100px;
+    height: 100px;
+}
+
+/* More varied particle properties */
+.particle:nth-child(1) { top: 10%; left: 15%; background: #ff6f00; animation-delay: 0s; animation-duration: 7s; }
+.particle:nth-child(2) { top: 30%; right: 10%; background: #d500f9; animation-delay: 1s; animation-duration: 9s; }
+.particle:nth-child(3) { bottom: 10%; left: 30%; background: #00e5ff; animation-delay: 2s; animation-duration: 6s; }
+.particle:nth-child(4) { top: 60%; right: 25%; background: #ffca28; animation-delay: 3s; animation-duration: 8s; }
+.particle:nth-child(5) { bottom: 40%; right: 5%; background: #c6ff00; animation-delay: 4s; animation-duration: 7s; }
+.particle:nth-child(6) { top: 5%; left: 55%; background: #f50057; animation-delay: 5s; animation-duration: 9s; }
+.particle:nth-child(7) { bottom: 25%; right: 40%; background: #00bcd4; animation-delay: 6s; animation-duration: 6s; }
+.particle:nth-child(8) { top: 80%; left: 20%; background: #673ab7; animation-delay: 7s; animation-duration: 8s; }
+
+@keyframes twinkle {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translate(10px, -10px) scale(1.2);
+        opacity: 1;
+    }
+}
+
+    /* Modal system styles */
+    .modal {
+        display: none; /* Hidden by default */
+        position: fixed; /* Stay in place */
+        z-index: 1000; /* Sit on top of everything */
+        left: 0;
+        top: 0;
+        width: 100%; /* Full width */
+        height: 100%; /* Full height */
+        overflow: auto; /* Enable scroll if needed */
+        background-color: rgba(0, 0, 0, 0.8); /* Black w/ opacity */
+        /* Removed align-items and justify-content to prevent centering */
+        transition: opacity 0.1s ease-in-out; /* Faster fade in/out */
+    }
+
+    .modal:target {
+        display: block; /* Show the modal when targeted */
+    }
+
+    .modal-content {
+        position: relative; /* For close button positioning */
+        background-color: #151515; /* Dark background for content */
+        color: #00ffc8; /* Cybernetic text color */
+        margin: 5% auto; /* Adjust top margin as needed */
+        padding: 60px; /* Increased padding for more internal space */
+        border: 2px solid #00ffc8; /* Sharp border */
+        border-radius: 10px;
+        width: 95%; /* Increased width to take up more screen */
+        max-width: 1200px; /* Increased maximum width */
+        max-height: 150vh; /* Increased maximum height, using viewport height units */
+        overflow-y: auto; /* Enable vertical scrolling if content exceeds max height */
+        text-align: center;
+        box-shadow: 0 4px 18px rgba(0, 255, 200, 0.25); /* Enhanced shadow */
+    }
+
+    /* Modal Content - Image */
+    .modal-content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin-bottom: 25px; /* Increased margin */
+        box-shadow: 0 2px 10px rgba(0, 255, 200, 0.15); /* Subtle image shadow */
+    }
+
+    /* Modal Content - Heading */
+    .modal-content h2 {
+        color: #00ffff; /* Brighter heading in modal */
+        margin-top: 0;
+        margin-bottom: 20px; /* Increased margin */
+        font-size: 2em; /* Slightly larger heading */
+        text-shadow: 2px 2px 4px rgba(255, 255, 0, 1);
+    }
+
+    /* Modal Content - Paragraphs */
+    .modal-content p {
+        line-height: 1.9; /* Slightly increased line height */
+        color: #ddd;
+        margin-bottom: 20px; /* Increased margin */
+        font-size: 1.1em; /* Slightly larger text */
+        text-align: left; /* Align text within the modal to the left for readability */
+    }
+
+    .modal-content strong {
+        color: #00ffc8; /* Highlight important information */
+    }
+
+    /* Close Button */
+    .close-button {
+        position: absolute;
+        top: 20px; /* Adjusted position */
+        right: 30px; /* Adjusted position */
+        font-size: 40px; /* Increased size */
+        font-weight: bold;
+        color: #aaa;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .close-button:hover,
+    .close-button:focus {
+        color: #ff4d4d; /* More vibrant red on hover/focus */
+        text-shadow: 0 0 5px #ff4d4d;
+        cursor: pointer;
+    }
+
+    /* Removed Modal Animation Keyframes */
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 768px) {
+        .modal-content {
+            margin: 5% auto; /* Adjust top margin for smaller screens */
+            padding: 30px;
+            width: 95%;
+        }
+
+        .close-button {
+            top: 15px;
+            right: 20px;
+            font-size: 35px;
+        }
+
+        .modal-content h2 {
+            font-size: 1.8em;
+        }
+
+        .modal-content p {
+            font-size: 1em;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .modal-content {
+            padding: 20px;
+        }
+
+        .close-button {
+            top: 10px;
+            right: 15px;
+            font-size: 30px;
+        }
+
+        .modal-content h2 {
+            font-size: 1.6em;
+        }
+
+        .modal-content p {
+            font-size: 0.9em;
+        }
+    }
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2em;
+    }
+    h2 {
+        font-size: 1.5em;
+    }
+    h3 {
+        font-size: 1.2em;
+    }
+    p {
+        font-size: 0.9em;
+        line-height: 1.6;
+    }
+    nav a {
+        padding: 10px 15px;
+    }
+    nav li {
+        margin: 8px 0;
+    }
+    .element-card, .artwork-item {
+        padding: 20px;
+    }
+    .elements-grid, .artwork-grid, .gallery-grid {
+        gap: 20px;
+    }
+}
+section {
+    background-image: url('kk.jpg'); 
+    background-size: cover; 
+    background-repeat: no-repeat;
+    padding: 20px; 
+    color: #fff; 
+}
+
+@keyframes fade-slide-in-smooth {
+        from {
+        transform: translateX(-15px); /* Slightly less initial slide */
+        opacity: 0;
+        }
+        to {
+        transform: translateX(0);
+        opacity: 1;
+        }
+    }
+    
+    /* Target main content text, images, and blockquotes, excluding navigation */
+    body > *:not(header, footer) > *:not(nav):not(video):not(audio) > *, /* Direct children of main content */
+    main h1[data-text],
+    main h2[data-text],
+    main p,
+    main img,
+    main blockquote,
+    footer p {
+        animation: fade-slide-in-smooth 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; /* Increased duration and smoother easing */
+        /* Add a bit of padding for visual spacing */
+        padding: 8px;
+        margin-bottom: 8px;
+}
